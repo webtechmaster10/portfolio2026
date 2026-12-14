@@ -27,7 +27,8 @@
   --ease: cubic-bezier(.645, .045, .355, 1);
 }
 
-html, body, #root { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body, #root { height: 100%; height: 100dvh; }
 
 body {
   -webkit-user-select: none;
@@ -379,6 +380,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   flex-direction: column;
   gap: 18px;
   padding: clamp(22px, 2.6vw, 38px);
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 .cover-top, .cover-bottom {
   display: flex;
@@ -842,28 +845,40 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     --page-w: min(92vw, 520px, calc((100dvh - 110px) * 0.62));
     --page-h: min(calc(var(--page-w) / 0.56), calc(100dvh - 110px));
   }
-  .book { width: var(--page-w); }
-  .book.is-closed { transform: none; }
-  .book.is-end    { transform: translateX(100%); }
+  /* Flat 2D slide instead of a 3D flip: iOS Safari can't scroll inside 3D-transformed pages. */
+  .book { width: var(--page-w); perspective: none; }
+  .book.is-closed, .book.is-end { transform: none; }
   .book::before, .book.is-closed::before, .book.is-end::before { inset: 3% 1% -2%; }
-  .book.is-end::before, .book::after { opacity: 0 !important; }
+  .book::after { opacity: 0 !important; }
 
-  .leaf {
+  .leaf, .leaf.flipped {
     left: 0;
     width: 100%;
-    transition:
-      transform var(--flip) var(--ease) var(--delay),
-      opacity .2s linear var(--delay),
-      z-index 0s linear calc(var(--delay) + var(--flip) / 2);
-  }
-  .leaf.flipped:not(:last-child) {
+    transform-style: flat;
+    transform: translateX(12%);
     opacity: 0;
-    transition:
-      transform var(--flip) var(--ease) var(--delay),
-      opacity .25s linear calc(var(--delay) + var(--flip) * .6),
-      z-index 0s linear calc(var(--delay) + var(--flip) / 2);
+    visibility: hidden;
+    transition: transform .45s var(--ease), opacity .3s ease, visibility 0s linear .45s;
   }
+  .leaf.flipped { transform: translateX(-12%); }
+  .leaf.is-current {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: transform .45s var(--ease), opacity .35s ease .05s, visibility 0s;
+  }
+  .face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+  .face-back { transform: none; display: none; }
+  .leaf.show-back .face-back { display: block; }
+  .leaf.show-back .face-front { display: none; }
+  .face::after { animation: none !important; }
+  .page-body, .cover-inner { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
   .page-body { font-size: 14px; }
+  .cover-inner { padding: 22px 20px; gap: 14px; }
+  .cover-bottom { flex-wrap: wrap; gap: 8px; }
+  /* nav arrows and swipes turn pages here; the corner flaps would cover text */
+  .corner, .cover-hint { display: none; }
+  .edu li { flex-direction: column-reverse; gap: 4px; }
   .projects, .services, .skills { grid-template-columns: 1fr; }
   .book-label { display: none; }
 }

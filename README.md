@@ -13,7 +13,7 @@ Built with **React 19**, **Vite** and **three.js**. The scene is made from primi
 - **Neon cursor**: a dot with a trailing ring, sparks and click ripples. It only appears on mouse or trackpad devices.
 - **Copy protection**: blocks select-all, copy, cut and drag. Form fields still work.
 - **Responsive**: works on every screen size.
-  - Phones and small tablets show one page at a time.
+  - Phones and small tablets show one page at a time, sliding between pages in 2D (iOS Safari cannot scroll inside 3D-flipped pages).
   - Phones turned sideways get a wide page and a compact intro.
   - Desktops show a two-page spread, and a larger book on 1440p and 4K screens.
   - Touch devices see "swipe / tap" hints.

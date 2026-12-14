@@ -141,7 +141,7 @@ export default function Book({ open, onClose }) {
           return (
             <div
               key={page.id}
-              className={`leaf${flipped ? ' flipped' : ''}`}
+              className={`leaf${flipped ? ' flipped' : ''}${frontVisible || backVisible ? ' is-current' : ''}${backVisible ? ' show-back' : ''}`}
               style={{ zIndex: flipped ? N + i : N - i, '--delay': `${delays[i] ?? 0}ms` }}
             >
               <section
