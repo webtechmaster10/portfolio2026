@@ -834,12 +834,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-/* Phones & small tablets: one page at a time */
+/* Phones, small tablets & short landscape screens: one page at a time.
+   Keep in sync with SINGLE_PAGE in Book.jsx. */
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 520px) and (orientation: landscape) {
   :root {
-    --page-w: min(92vw, 480px, calc((100dvh - 110px) * 0.66));
-    --page-h: min(calc(var(--page-w) / 0.66), calc(100dvh - 110px));
+    --page-w: min(92vw, 520px, calc((100dvh - 110px) * 0.62));
+    --page-h: min(calc(var(--page-w) / 0.56), calc(100dvh - 110px));
   }
   .book { width: var(--page-w); }
   .book.is-closed { transform: none; }
@@ -865,6 +866,29 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .page-body { font-size: 14px; }
   .projects, .services, .skills { grid-template-columns: 1fr; }
   .book-label { display: none; }
+}
+
+/* Large displays (1440p, 4K): a bigger book with bigger type */
+@media (min-width: 1800px) and (min-height: 1000px) {
+  :root { --page-w: min(34vw, 720px, calc((100dvh - 170px) * 0.72)); }
+  .page-body { font-size: clamp(15px, 0.78vw, 20px); }
+  .book-nav { font-size: 13px; padding: 10px 20px; }
+  .book-nav > button, .book-close { width: 38px; height: 38px; }
+  .intro-sys, .intro-meta { font-size: 13px; }
+  .intro-cta { font-size: 14px; }
+  .btn { font-size: 14px; padding: 12px 22px; }
+}
+
+/* Short landscape (phones on their side): a wide page and a slim nav */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --page-w: min(88vw, 760px);
+    --page-h: calc(100dvh - 72px);
+  }
+  .stage { gap: 8px; padding: 8px; }
+  .book-nav { padding: 4px 12px; }
+  .book-nav > button, .book-close { width: 28px; height: 28px; }
+  .projects, .services, .skills { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -972,6 +996,28 @@ main > * { pointer-events: auto; }
   .intro-meta { display: none; }
 }
 
+.hint-touch { display: none; }
+@media (pointer: coarse) {
+  .hint-mouse { display: none; }
+  .hint-touch { display: inline; }
+}
+
+@media (max-width: 480px) {
+  .intro .intro-buttons { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 340px; }
+  .intro-buttons .btn-open { grid-column: 1 / -1; }
+  .intro-buttons .btn { padding: 10px 12px; }
+  .intro-cta { letter-spacing: .06em; font-size: 11px; text-align: center; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .intro { padding: 14px 20px; }
+  .intro-sys, .intro-cta .mouse, .intro-cta p { display: none; }
+  .intro-name { font-size: 26px; }
+  .intro-role { font-size: 12px; margin-top: 4px; }
+  .intro-cta { align-self: flex-start; }
+  .intro-buttons .btn { padding: 8px 14px; font-size: 11px; }
+}
+
 /* keep form fields selectable */
 input, textarea { -webkit-user-select: text; user-select: text; }
 
@@ -1056,8 +1102,12 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 
 @media (max-width: 860px) {
   .desk-panel-layer { align-items: flex-end; justify-content: center; background: linear-gradient(transparent 30%, rgba(4,5,13,.6)); }
-  .desk-panel { max-height: 70dvh; transform: translateY(40px); }
+  .desk-panel { max-height: 78dvh; transform: translateY(40px); }
   .desk-panel-grid { grid-template-columns: 1fr; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .desk-panel-layer { padding: 10px; align-items: center; justify-content: flex-end; }
+  .desk-panel { width: min(520px, 62vw); max-height: calc(100dvh - 20px); transform: translateX(40px); }
 }
 
 .desk-panel.accent-cyan {

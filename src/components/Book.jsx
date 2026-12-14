@@ -3,6 +3,8 @@ import { pages, BackCover } from './pages';
 
 const N = pages.length;
 const STAGGER = 70; // ms between leaves when jumping several pages
+// Keep in sync with the single-page media query in index.css.
+const SINGLE_PAGE = '(max-width: 860px), (max-height: 520px) and (orientation: landscape)';
 
 // `current` = leaves turned: 0 = front cover, N = back cover.
 function indexFromHash() {
@@ -56,7 +58,7 @@ function Verso({ page, chapter, onPrev }) {
 export default function Book({ open, onClose }) {
   const [current, setCurrent] = useState(indexFromHash);
   const [delays, setDelays] = useState({});
-  const narrow = useMediaQuery('(max-width: 860px)');
+  const narrow = useMediaQuery(SINGLE_PAGE);
   const touch = useRef(null);
 
   const flipTo = useCallback((target) => {

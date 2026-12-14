@@ -3,11 +3,10 @@ import { config } from '../config';
 
 export function createIntro(camera, targets) {
   const { wheelSpeed, touchSpeed, commitAt, duration, followEase } = config.intro;
-  const startOpen = window.location.hash.length > 1;
-  const state = { progress: startOpen ? 1 : 0, hover: null, open: startOpen, focus: 0, panel: null };
+  const state = { progress: 0, hover: null, open: false, focus: 0, panel: null };
 
-  let target = state.progress;
-  let mode = startOpen ? 'open' : 'idle';  // idle | opening | open | closing
+  let target = 0;
+  let mode = 'idle';  // idle | opening | open | closing
   let idleTimer;
   let touchY = null;
   let touchStart = 0;

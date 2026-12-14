@@ -6,7 +6,7 @@ import DeskPanel from './components/DeskPanel';
 import Cursor from './components/Cursor';
 
 export default function App() {
-  const [open, setOpen] = useState(() => window.location.hash.length > 1);
+  const [open, setOpen] = useState(false);
 
   const [panel, setPanel] = useState(null); // 'hobbies' | 'setup' | null
 

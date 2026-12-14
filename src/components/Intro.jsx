@@ -20,9 +20,13 @@ export default function Intro({ hidden }) {
 
       <div className="intro-cta">
         <span className="mouse" aria-hidden="true"><i /></span>
-        <p>Scroll, or click the book on the desk <span className="t-dim">· the mug and monitors have secrets</span></p>
+        <p>
+          <span className="hint-mouse">Scroll, or click the book on the desk</span>
+          <span className="hint-touch">Swipe up, or tap the book on the desk</span>
+          {' '}<span className="t-dim">· the mug and monitors have secrets</span>
+        </p>
         <div className="intro-buttons">
-          <button className="btn btn-outline" onClick={open}>Open portfolio ⟶</button>
+          <button className="btn btn-outline btn-open" onClick={open}>Open portfolio ⟶</button>
           <button className="btn btn-ghost-pink" onClick={() => openPanel('hobbies')}>☕ Hobbies</button>
           <button className="btn btn-outline" onClick={() => openPanel('setup')}>🖥 Setup</button>
         </div>

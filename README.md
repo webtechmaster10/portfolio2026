@@ -7,11 +7,16 @@ Built with **React 19**, **Vite** and **three.js**. The scene is made from primi
 ## Features
 
 - **Desk scene**: a seated developer with idle glances and blinks, a routine that pushes the keyboard aside and works on the MacBook, two monitors, a holo screen and a coffee mug.
-- **Flip book**: 3D CSS page turns covering Cover, Contents, About, Skills, Career, Projects, Services, Education, Contact and Back cover. You can turn pages with the keyboard, swipes, the page dots or a link such as `#projects`.
+- **Flip book**: 3D CSS page turns covering Cover, Contents, About, Skills, Career, Projects, Services, Education, Contact and Back cover. You can turn pages with the keyboard, swipes or the page dots. The URL hash follows the current page, but every visit starts at the desk; links like `#projects` don't skip it.
 - **Desk panels**: click the mug for **Hobbies**, or the monitors for **Setup**.
 - **Robot face**: its eyes and head follow the cursor, and it blinks.
 - **Neon cursor**: a dot with a trailing ring, sparks and click ripples. It only appears on mouse or trackpad devices.
 - **Copy protection**: blocks select-all, copy, cut and drag. Form fields still work.
+- **Responsive**: works on every screen size.
+  - Phones and small tablets show one page at a time.
+  - Phones turned sideways get a wide page and a compact intro.
+  - Desktops show a two-page spread, and a larger book on 1440p and 4K screens.
+  - Touch devices see "swipe / tap" hints.
 - **Reduced motion**: the custom cursor and CSS animations turn off when the OS asks for reduced motion.
 
 ## Getting started
@@ -95,7 +100,7 @@ The scene also sets the `--intro` CSS variable (0 to 1 while opening) and adds `
   - `CYCLE` / `R`: timing in seconds of the laptop routine (keyboard push, carry, use, return).
   - `KB_PARK`: how far the keyboard slides.
   - `GLANCES`: where the person looks while idle.
-- **Book size**: `--page-w` in `src/index.css`.
+- **Book size**: `--page-w` / `--page-h` in `src/index.css`, set per breakpoint: the default, single-page (`max-width: 860px` or short landscape), short landscape, and large displays. The single-page query is also in `SINGLE_PAGE` in `Book.jsx`, so keep the two the same.
 
 ## Notes
 
